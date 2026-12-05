@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đường thẳng phân loại – Máy phân loại xoài</title>
+  <meta name="description" content="Học liệu tương tác Toán 10 – Bất phương trình bậc nhất hai ẩn: kéo đường thẳng để phân loại xoài.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 30 30 4' stroke='%23111' stroke-width='4'/%3E%3Ccircle cx='22' cy='24' r='5' fill='%232c6fb7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Đường thẳng phân loại</h1>
+      <p class="sub">Máy phân loại xoài · Toán 10 – Bài 3: Bất phương trình bậc nhất hai ẩn</p>
+    </div>
+    <div class="top-actions">
+      <span id="teacher-badge" class="badge" hidden>Chế độ GV</span>
+      <button type="button" id="btn-text" class="ghost" aria-pressed="false" title="Phóng to chữ">A+</button>
+      <button type="button" id="btn-reset" class="ghost">Đặt lại</button>
+    </div>
+  </header>
+
+  <details class="guide">
+    <summary>Hướng dẫn (đọc trước khi dùng)</summary>
+    <ol>
+      <li>Mỗi điểm là một quả xoài: <b>x</b> = khối lượng (trăm gam), <b>y</b> = số vết đốm. <b>●</b> = Loại 1 (đạt xuất khẩu), <b>✕</b> = Loại 2 (không đạt) – nhãn do chuyên gia gán.</li>
+      <li>Kí hiệu tên quả: <b>Q1–Q12</b> = quả huấn luyện (Bảng 1), <b>K1–K6</b> = quả kiểm tra (Bảng 2), <b>B1–B4</b> = quả bổ sung (Thẻ dữ liệu bổ sung, dùng sau câu 5).</li>
+      <li>Máy xếp <b>Loại 1</b> cho mọi quả nằm trong <b>miền tô màu</b>, tức là thỏa bất phương trình đang hiển thị.</li>
+      <li>Kéo hai chấm đỏ (hoặc chọn chấm rồi dùng phím mũi tên), hoặc sửa a, b, c, để thay đổi đường thẳng bờ.</li>
+      <li>Trước khi xem kết quả, hãy <b>dự đoán</b> số quả máy xếp đúng rồi bấm <b>Kiểm tra</b>.</li>
+      <li>Số liệu là giả định, dùng để học tập. Trang web không thu thập bất kì dữ liệu nào của em.</li>
+    </ol>
+  </details>
+
+  <main class="layout">
+    <section class="board" aria-label="Mặt phẳng tọa độ">
+      <svg id="plane" role="img" aria-labelledby="plane-desc"></svg>
+      <p id="plane-desc" class="visually-hidden">Mặt phẳng tọa độ với các quả xoài, đường thẳng bờ và miền Loại 1.</p>
+      <div class="legend" aria-hidden="true">
+        <span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#111"/></svg> Loại 1 (huấn luyện)</span>
+        <span><svg width="16" height="16"><path d="M3 3l10 10M13 3 3 13" stroke="#111" stroke-width="3"/></svg> Loại 2 (huấn luyện)</span>
+        <span><svg width="16" height="16"><circle cx="8" cy="8" r="5.5" fill="#fff" stroke="#111" stroke-width="2"/></svg> quả kiểm tra (rỗng)</span>
+        <span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#8a8a8a" stroke="#111" stroke-width="1.5"/></svg> quả bổ sung (xám)</span>
+        <span><svg width="16" height="16"><path d="M1 8h14" stroke="#111" stroke-width="2.5"/></svg> bờ kể cả (≥)</span>
+        <span><svg width="16" height="16"><path d="M1 8h14" stroke="#111" stroke-width="2.5" stroke-dasharray="4 3"/></svg> bờ không kể (&gt;)</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="card">
+        <h2>Mô hình</h2>
+        <p class="ineq-label">Máy xếp <b>Loại 1</b> khi:</p>
+        <p id="ineq" class="ineq" aria-live="polite">x ≥ 4</p>
+        <div class="coefs">
+          <label>a <span class="stepper"><button type="button" data-step="a:-1" aria-label="Giảm a">−</button><input id="in-a" type="number" step="1" inputmode="numeric"><button type="button" data-step="a:1" aria-label="Tăng a">+</button></span></label>
+          <label>b <span class="stepper"><button type="button" data-step="b:-1" aria-label="Giảm b">−</button><input id="in-b" type="number" step="1" inputmode="numeric"><button type="button" data-step="b:1" aria-label="Tăng b">+</button></span></label>
+          <label>c <span class="stepper"><button type="button" data-step="c:-1" aria-label="Giảm c">−</button><input id="in-c" type="number" step="1" inputmode="numeric"><button type="button" data-step="c:1" aria-label="Tăng c">+</button></span></label>
+        </div>
+        <div class="row" role="group" aria-label="Dấu của bất phương trình">
+          <span class="row-label">Dấu:</span>
+          <button type="button" class="seg" id="sign-ge" aria-pressed="true">≥ (kể bờ)</button>
+          <button type="button" class="seg" id="sign-gt" aria-pressed="false">&gt; (không kể bờ)</button>
+          <button type="button" class="ghost" id="btn-flip" title="Đổi a, b, c thành −a, −b, −c">Đổi phía</button>
+        </div>
+        <div class="row">
+          <span class="row-label">Mẫu:</span>
+          <button type="button" class="ghost" data-preset="M1">M1: x ≥ 4</button>
+          <button type="button" class="ghost" data-preset="M2">M2: 2x − y ≥ 6</button>
+        </div>
+        <p id="model-error" class="msg error" hidden></p>
+      </div>
+
+      <div class="card">
+        <h2>Dữ liệu</h2>
+        <div class="row sets">
+          <label><input type="checkbox" id="set-train" checked> Huấn luyện (Q1–Q12)</label>
+          <label><input type="checkbox" id="set-test"> Kiểm tra (K1–K6)</label>
+          <label><input type="checkbox" id="set-extra"> Bổ sung (B1–B4) <small>– sau câu 5</small></label>
+        </div>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <h2>Kết quả</h2>
+        <div id="predict-box">
+          <label for="in-predict">Em dự đoán máy xếp đúng bao nhiêu quả trong <b id="n-shown">12</b> quả đang hiển thị?</label>
+          <div class="row">
+            <input id="in-predict" type="number" min="0" step="1" inputmode="numeric" class="short">
+            <button type="button" id="btn-check" class="primary">Kiểm tra</button>
+          </div>
+          <p id="predict-error" class="msg error" hidden></p>
+        </div>
+        <div id="result-box" hidden>
+          <p id="result-summary" class="summary"></p>
+          <ul id="result-sets" class="plain"></ul>
+          <div id="feedback"></div>
+          <details>
+            <summary>Bảng chi tiết từng quả</summary>
+            <div class="table-wrap"><table id="result-table"></table></div>
+          </details>
+        </div>
+        <label class="live"><input type="checkbox" id="live"> Khám phá tự do (hiện kết quả ngay, không cần dự đoán)</label>
+      </div>
+
+      <div class="card">
+        <h2>Thử một điểm</h2>
+        <div class="row">
+          <label>x <input id="probe-x" type="number" step="1" class="short"></label>
+          <label>y <input id="probe-y" type="number" step="1" class="short"></label>
+          <button type="button" id="btn-probe">Thử</button>
+          <button type="button" id="btn-probe-clear" class="ghost">Xóa</button>
+        </div>
+        <p id="probe-out" class="calc"></p>
+      </div>
+
+      <div class="card teacher" id="teacher-card" hidden>
+        <h2>Công cụ giáo viên</h2>
+        <div class="row">
+          <button type="button" id="t-answer">Đáp án câu 5: 2x − y &gt; 6</button>
+          <button type="button" id="t-challenge" aria-pressed="false">Thử thách: đoạn K5–B4</button>
+        </div>
+        <p class="note">Chế độ này chỉ mở khi đường dẫn có <code>?gv=1</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Học liệu 2 – KHBD Toán 10, Bài 3 (Kết nối tri thức) · Nguyễn Vĩnh Long Vinh – Khoa Toán - Tin học, ĐHSP TP.HCM · 2026 ·
+    Số liệu giả định · Không đăng nhập, không thu thập dữ liệu.
+  </footer>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
